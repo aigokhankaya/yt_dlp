@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: yt-subtitle-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -k uvicorn.workers.UvicornWorker -b 0.0.0.0:$PORT app.main:app
+    autoDeploy: true
+    healthCheckPath: /healthz
+
